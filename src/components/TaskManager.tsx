@@ -1,6 +1,6 @@
-
 import { useState } from 'react';
-import { Plus } from 'lucide-react';
+import { Plus, LogOut } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import TaskSidebar from './TaskSidebar';
@@ -100,20 +100,29 @@ const TaskManager = () => {
               <p className="text-gray-600 mt-1">Organize and track your tasks efficiently</p>
             </div>
             
-            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-              <DialogTrigger asChild>
-                <Button className="flex items-center gap-2">
-                  <Plus className="w-4 h-4" />
-                  Add Task
+            <div className="flex items-center gap-4">
+              <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+                <DialogTrigger asChild>
+                  <Button className="flex items-center gap-2">
+                    <Plus className="w-4 h-4" />
+                    Add Task
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="max-w-md">
+                  <DialogHeader>
+                    <DialogTitle>Create New Task</DialogTitle>
+                  </DialogHeader>
+                  <TaskForm onSubmit={addTask} />
+                </DialogContent>
+              </Dialog>
+              
+              <Link to="/login">
+                <Button variant="outline" className="flex items-center gap-2">
+                  <LogOut className="w-4 h-4" />
+                  Logout
                 </Button>
-              </DialogTrigger>
-              <DialogContent className="max-w-md">
-                <DialogHeader>
-                  <DialogTitle>Create New Task</DialogTitle>
-                </DialogHeader>
-                <TaskForm onSubmit={addTask} />
-              </DialogContent>
-            </Dialog>
+              </Link>
+            </div>
           </div>
 
           <TaskList 
